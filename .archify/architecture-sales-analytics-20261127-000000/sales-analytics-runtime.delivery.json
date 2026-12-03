@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "23273326-1d6c-42c8-8df4-7053d3dd9400",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\candidate.json",
+  "output": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\sales-analytics-runtime.html",
+  "specification": {
+    "sha256": "e9494913c975e2552712b00b953d1e78ab875284b84a3ee1929d0a59b4ded5aa",
+    "bytes": 4571
+  },
+  "artifact": {
+    "sha256": "43c9a25e2037b079596f200afd120dbae16d26146efed7c3162f6dd5961d6387",
+    "bytes": 953642
+  }
+}

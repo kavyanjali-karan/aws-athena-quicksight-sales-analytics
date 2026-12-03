@@ -1,0 +1,9 @@
+# Local pipeline + tests
+pyarrow>=17.0
+duckdb>=1.0
+pytest>=8.0
+pyyaml>=6.0
+
+# AWS (deploy-time only -- not needed for local runs or CI)
+boto3>=1.34
+matplotlib>=3.8

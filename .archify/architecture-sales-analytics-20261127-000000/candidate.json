@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Sales Analytics Runtime Architecture",
+    "subtitle": "Local batch preparation to AWS analytics and dashboard refresh",
+    "output": ".archify/architecture-sales-analytics-20261127-000000/sales-analytics-runtime.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/kavyanjali-karan/aws-athena-quicksight-sales-analytics.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "2a9506eb70f2255d0a87bde105bcd3289723ed38"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "raw", "type": "database", "label": "Raw sales CSV", "sublabel": "Synthetic export · 52,150 rows", "sources": [{ "path": "README.md", "line": 178, "end_line": 180 }] },
+    { "id": "etl", "type": "backend", "label": "PyArrow ETL", "sublabel": "dedupe · validate · partition", "sources": [{ "path": "python/etl_pipeline.py", "line": 156, "end_line": 175 }, { "path": "python/etl_pipeline.py", "line": 187, "end_line": 198 }] },
+    { "id": "parquet", "type": "database", "label": "Curated Parquet", "sublabel": "Local Hive partitions by category", "sources": [{ "path": "python/etl_pipeline.py", "line": 140, "end_line": 153 }] },
+    { "id": "operator", "type": "external", "label": "Operator / AWS CLI + Python", "sublabel": "Deploys, uploads, runs Athena and schedules refresh", "sources": [{ "path": "README.md", "line": 151, "end_line": 169 }, { "path": "python/run_athena_queries.py", "line": 87, "end_line": 110 }, { "path": "python/schedule_quicksight_refresh.py", "line": 18, "end_line": 50 }] },
+    { "id": "s3", "type": "cloud", "label": "Amazon S3 data lake", "sublabel": "curated/sales + athena-results", "sources": [{ "path": "infra/cloudformation.yaml", "line": 34, "end_line": 50 }, { "path": "infra/cloudformation.yaml", "line": 101, "end_line": 115 }] },
+    { "id": "glue", "type": "cloud", "label": "AWS Glue", "sublabel": "Crawler + Data Catalog", "sources": [{ "path": "infra/cloudformation.yaml", "line": 52, "end_line": 58 }, { "path": "infra/cloudformation.yaml", "line": 87, "end_line": 99 }] },
+    { "id": "athena", "type": "cloud", "label": "Amazon Athena", "sublabel": "DDL + KPI SQL over Parquet", "sources": [{ "path": "python/run_athena_queries.py", "line": 54, "end_line": 70 }, { "path": "athena/ddl.sql", "line": 9, "end_line": 27 }] },
+    { "id": "quicksight", "type": "cloud", "label": "Amazon QuickSight", "sublabel": "Athena dataset · SPICE dashboard", "sources": [{ "path": "quicksight/dashboard_spec.md", "line": 12, "end_line": 20 }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Local project / operator environment", "wraps": ["raw", "etl", "parquet", "operator"] },
+    { "kind": "region", "label": "AWS account · managed services", "wraps": ["s3", "glue", "athena", "quicksight"] }
+  ],
+  "connections": [
+    { "id": "csv-to-etl", "from": "raw", "to": "etl", "label": "read CSV", "variant": "emphasis" },
+    { "id": "etl-to-parquet", "from": "etl", "to": "parquet", "label": "clean + partition", "variant": "emphasis" },
+    { "id": "parquet-to-operator", "from": "parquet", "to": "operator", "label": "local files" },
+    { "id": "upload-to-s3", "from": "operator", "to": "s3", "label": "aws s3 cp · Parquet" , "variant": "emphasis" },
+    { "id": "s3-to-glue", "from": "s3", "to": "glue", "label": "crawler scans partitions" },
+    { "id": "glue-to-athena", "from": "glue", "to": "athena", "label": "table + partition metadata" },
+    { "id": "athena-to-quicksight", "from": "athena", "to": "quicksight", "label": "daily SPICE import", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Batch preparation", "items": ["ETL drops duplicate IDs, missing customer IDs, and non-positive measures; it writes Hive-style Parquet partitions.", "The curated files are uploaded manually with the AWS CLI; this repository does not deploy itself."] },
+    { "dot": "emerald", "title": "AWS query path", "items": ["CloudFormation provisions the encrypted, public-access-blocked S3 bucket, Glue crawler/catalog, and Athena workgroup.", "The operator starts the crawler, then the boto3 runner applies DDL, runs the KPI queries, and fetches results. Athena query output is configured in S3."] },
+    { "dot": "violet", "title": "Dashboard refresh", "items": ["QuickSight assets are configured in the AWS account from the Athena table and imported into SPICE.", "The helper creates a daily 05:00 UTC refresh schedule after the dataset exists."] }
+  ]
+}

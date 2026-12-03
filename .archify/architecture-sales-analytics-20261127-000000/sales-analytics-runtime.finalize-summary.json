@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\candidate.json",
+    "sha256": "e9494913c975e2552712b00b953d1e78ab875284b84a3ee1929d0a59b4ded5aa",
+    "bytes": 4571
+  },
+  "artifact": {
+    "path": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\sales-analytics-runtime.html",
+    "sha256": "43c9a25e2037b079596f200afd120dbae16d26146efed7c3162f6dd5961d6387",
+    "bytes": 953642
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\sales-analytics-runtime.finalize.json",
+    "summaryReceipt": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\sales-analytics-runtime.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\sales-analytics-runtime.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "2a9506eb70f2255d0a87bde105bcd3289723ed38",
+    "count": 14
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\komal\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "start",
+        "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics",
+        "--ir",
+        "C:\\Users\\komal\\OneDrive\\Documents\\projects\\aws-athena-quicksight-sales-analytics\\.archify\\architecture-sales-analytics-20261127-000000\\candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-27T17:09:36.731Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8003,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
